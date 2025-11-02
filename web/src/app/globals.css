@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: radial-gradient(circle at top, #0f172a 0%, #020617 60%);
+  --foreground: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  background: #020617;
+  background-image: var(--background);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 10%, rgba(99, 102, 241, 0.08), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(8, 145, 178, 0.06), transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
